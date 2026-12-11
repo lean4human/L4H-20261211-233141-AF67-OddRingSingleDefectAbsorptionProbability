@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 1$ be an integer, let $L=2m+1$, and let $p$ be real with $0<p<1$. Set $q=1-p$. Consider the binary probabilistic cellular automaton on $\\mathbb{Z}/L\\mathbb{Z}$ at $r=1$.",
+      "id": "odd-ring-and-parameters",
+      "lean_fragment": "∀ (m : ℕ) (p : ℝ), 1 ≤ m → 0 < p → p < 1 →\n    let Site := Fin (2 * m + 1)\n    let Config := Site → Bool\n    letI : DecidableEq Config := Classical.decEq Config\n    let q : ℝ := 1 - p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given the current configuration $x$, all sites update simultaneously and independently conditional on $x$. At site $i$, if $x_{i-1}=x_{i+1}$, copy their common bit.",
+      "id": "synchronous-update-and-agreement",
+      "lean_fragment": "let transition : Matrix Config Config ℝ := fun x y =>\n      Finset.univ.prod fun i : Site =>\n        let left := x (i - 1)\n        let right := x (i + 1)\n        if left = right then\n          if y i = left then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the neighbors disagree, keep $x_i$ with probability $p$ and flip it with probability $q$.",
+      "id": "disagreement-update",
+      "lean_fragment": "else\n          if y i = x i then p else q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with a one at any single site and zeros at every other site. Let $h$ be the probability of ever reaching the absorbing all-one configuration.",
+      "id": "one-defect-and-absorption",
+      "lean_fragment": "∀ j : Site,\n      let defect : Config := fun i => decide (i = j)\n      Filter.Tendsto (fun t : ℕ => (transition ^ t) defect allOnes)\n        Filter.atTop (nhds proposedProbability)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\nh=\\frac{q^{L-1}}{2\\sum_{k=0}^{m}q^{2(m-k)}p^{2k}-p^{2m}}.\n$$",
+      "id": "equation-eleven",
+      "lean_fragment": "let proposedProbability : ℝ :=\n      q ^ (2 * m) /\n        (2 * (Finset.range (m + 1)).sum (fun k => q ^ (2 * (m - k)) * p ^ (2 * k)) -\n          p ^ (2 * m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42cf33b699a63035522624201769fec5160fbfb9",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for an exact absorption probability for every odd ring with at least three sites and every interior retention probability. The identity would give the odd-ring rate through the established first-order relation.",
+      "credit": "Francisco J. Muñoz and Juan Carlos Nuño posed the identity in their discussion, established the first-order reduction and the rate relation, and reported exact checks for small rings and selected parameters on two larger rings.",
+      "motivation": "Near the boundary where agreeing neighbours are always copied, rare update errors create a single defect in a uniform ring. Its chance of taking the ring to the opposite consensus determines the first-order relaxation coefficient.",
+      "statement": "Let $m\\ge 1$ be an integer, let $L=2m+1$, and let $p$ be real with $0<p<1$. Set $q=1-p$. Consider the binary probabilistic cellular automaton on $\\mathbb{Z}/L\\mathbb{Z}$ at $r=1$. Given the current configuration $x$, all sites update simultaneously and independently conditional on $x$. At site $i$, if $x_{i-1}=x_{i+1}$, copy their common bit. If the neighbors disagree, keep $x_i$ with probability $p$ and flip it with probability $q$.\n\nStart with a one at any single site and zeros at every other site. Let $h$ be the probability of ever reaching the absorbing all-one configuration. Prove that\n$$\nh=\\frac{q^{L-1}}{2\\sum_{k=0}^{m}q^{2(m-k)}p^{2k}-p^{2m}}.\n$$\nThe first-order reduction in the paper gives $\\mu(p,L)=2Lh$ for the metastable rate as $r=1-\\varepsilon$ with $\\varepsilon\\downarrow 0$. The identity therefore determines that rate in closed form.",
+      "title": "Single-defect absorption probability on odd rings"
+    },
+    "zh": {
+      "contribution": "目标要求对至少三个格点的所有奇数环，以及严格介于零和一之间的每个保持概率，证明原作者提出的吸收概率闭式。结合论文已给出的一阶关系即可确定奇数环的速率闭式。",
+      "credit": "弗朗西斯科·穆尼奥斯与胡安·卡洛斯·努尼奥在讨论部分第一项提出这条恒等式。两位作者证明了一阶约化，给出了奇数环的速率关系，并报告了小环上的精确检验及两个较大环上的若干参数点检验。",
+      "motivation": "在一致邻点必被复制的参数边界附近，罕见的更新误差会在原本一致的环上产生单个缺陷。这个缺陷使系统最终转入相反共识的概率决定了一阶弛豫系数。",
+      "statement": "设 $m\\ge 1$ 为整数，$L=2m+1$，且 $p$ 为满足 $0<p<1$ 的实数。记 $q=1-p$。考虑环 $\\mathbb{Z}/L\\mathbb{Z}$ 上参数为 $r=1$ 的二元概率元胞自动机。给定当前构型 $x$，各格点同步更新，且在给定 $x$ 的条件下相互独立。在格点 $i$，若 $x_{i-1}=x_{i+1}$，则复制两邻点的共同状态。若两邻点状态不同，则以概率 $p$ 保持 $x_i$，以概率 $q$ 将其翻转。\n\n初始时任一格点为一，其余格点均为零。记 $h$ 为最终到达全一吸收构型的概率。证明\n$$\nh=\\frac{q^{L-1}}{2\\sum_{k=0}^{m}q^{2(m-k)}p^{2k}-p^{2m}}.\n$$\n由原文的一阶约化，当 $r=1-\\varepsilon$ 且 $\\varepsilon\\downarrow 0$ 时，亚稳态速率为 $\\mu(p,L)=2Lh$。由此等式可得该速率的闭式表达。",
+      "title": "奇数环上单缺陷的吸收概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233141-AF67-OddRingSingleDefectAbsorptionProbability",
+  "review_scope": {
+    "boundary_cases": "Ring length three and retention probability one half are included. Even lengths and the two retention endpoints lie outside the requested domain.",
+    "correspondence": {
+      "conclusion": "For each defect site the probability of ever reaching all ones equals the fraction in Equation Eleven. Lean states the equality as convergence of a transition matrix entry.",
+      "correspondence": "Being at all ones at a given time is the same event as having hit all ones by that time, since all ones is absorbing. These increasing events exhaust the eventual hit.",
+      "definitions": "Section Two supplies the cyclic sites, binary states, conditional local updates and product transition. The start has one bit set and the destination is the all-one consensus.",
+      "hypotheses": "The length is odd and at least three. Retention is strictly interior, agreeing neighbours are copied with certainty, and the flip probability is the complement of retention.",
+      "reviewer": "site-review-_VwN15nbmbxiXwchD2s7Qp-zAw8bP1lrXMCxW0pzHq4",
+      "scope": "The already established odd-ring rate relation gives a consequence of the requested identity. Section Nine separately asks for recurrence at a different edge and for infinite-line ergodicity.",
+      "source_statement": "The first item in Section Nine on page twelve asks for a proof of Equation Eleven for every odd ring. Section Seven on page eleven displays the proposed identity."
+    },
+    "dependencies": "The paper supplies the transition rule, rotation symmetry, recurrent states and first-order relation. The Lean file uses Mathlib for matrix powers, finite sums and real limits.",
+    "domains": "Natural length indices at least one, real interior retention probabilities, Boolean configurations indexed by a finite residue set, and natural time indices.",
+    "nonvacuity": "The smallest ring and fair tie breaking satisfy all premises. Every admissible ring offers a defect site and the lower bound on the denominator is positive.",
+    "preparer": "site-publication-42cf33b699a63035522624201769fec5160fbfb9",
+    "reviewer": "site-review-_VwN15nbmbxiXwchD2s7Qp-zAw8bP1lrXMCxW0pzHq4",
+    "source_sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b",
+    "target_digest": "50e8234e433751cda0450c4e1c0c8eef1f67f1a94971a0db0213336ecc651dda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francisco J. Muñoz",
+      "Juan Carlos Nuño"
+    ],
+    "locator": "Page Twelve, Section Nine, first item. Page Eleven, Section Seven, subsection Two, Equation Eleven.",
+    "path": "README.md",
+    "prior_credit": "Francisco J. Muñoz and Juan Carlos Nuño proposed the odd-ring identity, established the first-order reduction and reported exact checks at the sizes listed in Section Seven and Appendix A.",
+    "revision": "42cf33b699a63035522624201769fec5160fbfb9",
+    "sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b"
+  },
+  "source_digest": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b",
+  "sources": {
+    "README.md": {
+      "sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (p : ℝ), 1 ≤ m → 0 < p → p < 1 →\n    let Site := Fin (2 * m + 1)\n    let Config := Site → Bool\n    letI : DecidableEq Config := Classical.decEq Config\n    let q : ℝ := 1 - p\n    let allOnes : Config := fun _ => true\n    let transition : Matrix Config Config ℝ := fun x y =>\n      Finset.univ.prod fun i : Site =>\n        let left := x (i - 1)\n        let right := x (i + 1)\n        if left = right then\n          if y i = left then 1 else 0\n        else\n          if y i = x i then p else q\n    let proposedProbability : ℝ :=\n      q ^ (2 * m) /\n        (2 * (Finset.range (m + 1)).sum (fun k => q ^ (2 * (m - k)) * p ^ (2 * k)) -\n          p ^ (2 * m))\n    ∀ j : Site,\n      let defect : Config := fun i => decide (i = j)\n      Filter.Tendsto (fun t : ℕ => (transition ^ t) defect allOnes)\n        Filter.atTop (nhds proposedProbability)\n",
+    "state": "preparing",
+    "target_digest": "50e8234e433751cda0450c4e1c0c8eef1f67f1a94971a0db0213336ecc651dda"
+  },
+  "target_id": "proposition"
+}

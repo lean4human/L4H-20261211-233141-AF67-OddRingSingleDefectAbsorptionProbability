@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length starts at three and fair tie breaking is included. The two deterministic tie endpoints are outside the open interval.",
+      "clause": "odd-ring-and-parameters",
+      "conclusion": "The universal claim covers the odd rings of at least three cells and defines the flip probability as the complement of retention.",
+      "definitions": "Finite residues modulo twice the length index plus one are the sites. Boolean functions on the site set encode the binary configurations.",
+      "dependencies": "Finite modular arithmetic determines the size and indexing for the transition matrix specified inside the target.",
+      "hypotheses": "Section Two requires a length of at least three. Equation Eleven gives the odd parametrization and Section Seven supplies the interior probability interval.",
+      "nonvacuity": "The length index one and the retention probability one half satisfy the premises and give three possible defect locations.",
+      "quantifiers": "Every natural length index at least one and every real retention probability strictly between zero and one are quantified.",
+      "scope_and_credit": "Muñoz and Nuño define the model in Section Two and give the odd-length conjecture in Sections Seven and Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Wrapping from the first to last site and from the last to first uses the same modular operations. Both common bit values are allowed.",
+      "clause": "synchronous-update-and-agreement",
+      "conclusion": "The factor equals one for a new bit matching the common bit and zero for the alternative. The product gives synchronous conditionally independent updating.",
+      "definitions": "The outer neighbours are the sites one step backward and forward modulo the ring length, with both bits read from the old configuration.",
+      "dependencies": "Equation One gives the local agreement rule and Equation Two gives the conditional product across sites.",
+      "hypotheses": "On the chosen boundary the agreement branch copies with certainty. The update law conditions on the entire old configuration.",
+      "nonvacuity": "A consensus configuration has agreement at every site and gives a product of ones for a transition to itself.",
+      "quantifiers": "For each old and new configuration the transition is a product with one factor for every site, including sites next to the wraparound.",
+      "scope_and_credit": "The target directly specializes the model defined by the two authors to the boundary where agreeing neighbours are copied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The probability of a new one is the complement when the old bit is zero and the retention parameter when the old bit is one.",
+      "clause": "disagreement-update",
+      "conclusion": "A new bit equal to the old centre gets the retention probability. The other Boolean value gets its complement.",
+      "definitions": "The old centre bit is the bit at the same index in the source configuration. The Boolean outputs are preservation and complementation.",
+      "dependencies": "The branch uses the complement definition and implements the two disagreement cases in Equation One.",
+      "hypotheses": "The branch follows failure of the equality test for the neighbours. The interior retention interval makes both outcomes positive.",
+      "nonvacuity": "At least three sites give distinct neighbours, so some configurations have a disagreement and both outcomes have positive probability.",
+      "quantifiers": "The disagreement rule applies to each site in every pair of configurations where the two outer neighbours differ.",
+      "scope_and_credit": "The probabilistic tie rule is the authors’ model definition for the entire open retention interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest permitted ring still starts with exactly one true bit. Any path that reaches the absorbing all-zero state makes no contribution to the all-one hit.",
+      "clause": "one-defect-and-absorption",
+      "conclusion": "The matrix-power entry is the probability of being at all ones at that time. Absorption equates this with having reached it by that time, and the limit is the probability of ever reaching it.",
+      "definitions": "The start has a true bit exactly at the specified defect location. The destination is the constant true configuration defined in the same declaration.",
+      "dependencies": "Section Seven defines the hitting probability, Proposition One gives rotation invariance, and Proposition Seven gives the two odd-ring recurrent states.",
+      "hypotheses": "All outer neighbours at the destination agree at one, so deterministic copying keeps the destination absorbing.",
+      "nonvacuity": "The site type is nonempty, every other site starts at zero, and the zero-step matrix entry is defined by the identity matrix.",
+      "quantifiers": "The target quantifies over all defect sites, and its natural time index tends to infinity in the matrix-entry limit.",
+      "scope_and_credit": "The direction in the authors’ experiment goes from one defect in the zero consensus to the one consensus. Rotation invariance permits any defect location.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes both endpoint summands and the denominator stays positive at fair tie breaking.",
+      "clause": "equation-eleven",
+      "conclusion": "The claimed limit is the displayed quotient with the entire sum doubled and one copy of the last summand subtracted.",
+      "definitions": "The numerator exponent is the ring length minus one. The finite range includes zero through the length index, and the natural difference in the summand exponent is therefore exact.",
+      "dependencies": "The absorbing-hit interpretation supplies the left side. Proposition Ten and the relation on page ten give the first-order rate once the identity holds.",
+      "hypotheses": "The retention and flip probabilities are positive. The last summand is the strictly positive retention probability raised to twice the length index.",
+      "nonvacuity": "Every summand is nonnegative and a positive copy of the last term survives the subtraction, so the real quotient has a positive denominator.",
+      "quantifiers": "The identity is claimed for every admissible odd ring, every interior real retention probability, and every single-defect location.",
+      "scope_and_credit": "The first item in Section Nine asks for the conjecture in Section Seven. The authors report exact checks on specified small rings and selected larger-ring parameters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6b5a3bf740bd6131a90717c8fcc92939c50d80da20f80084109a0380ac095b8",
+  "repository": "lean4human/L4H-20261211-233141-AF67-OddRingSingleDefectAbsorptionProbability",
+  "reviewer_operation": "site-review-_VwN15nbmbxiXwchD2s7Qp-zAw8bP1lrXMCxW0pzHq4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first item in Section Nine explicitly asks to prove Equation Eleven for every odd ring. The model and minimum length come from Section Two, and Section Seven fixes the boundary, the interior probability domain, the start, the direction of the absorption and every factor in the formula. The anchors cover both update branches, the one-defect start and the universal limit identity. Proposition Seven identifies the two recurrent states, and the first-order rate relation already proved in Section Seven yields the rate as a consequence of this identity.",
+  "source_digest": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b",
+  "target_id": "proposition"
+}

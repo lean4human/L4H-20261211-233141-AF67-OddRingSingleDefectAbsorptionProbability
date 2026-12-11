@@ -24,6 +24,30 @@
           "value": "该恒等式确定了每个奇数环上单个翻转比特使最终共识发生改变的概率。结合一阶约化，它给出在无条件复制一致邻点的边界附近，两种共识构型之间缓慢切换的速率。"
         }
       },
+      "review": {
+        "boundary_cases": "Ring length three and retention probability one half are included. Even lengths and the two retention endpoints lie outside the requested domain.",
+        "correspondence": {
+          "conclusion": "For each defect site the probability of ever reaching all ones equals the fraction in Equation Eleven. Lean states the equality as convergence of a transition matrix entry.",
+          "correspondence": "Being at all ones at a given time is the same event as having hit all ones by that time, since all ones is absorbing. These increasing events exhaust the eventual hit.",
+          "definitions": "Section Two supplies the cyclic sites, binary states, conditional local updates and product transition. The start has one bit set and the destination is the all-one consensus.",
+          "hypotheses": "The length is odd and at least three. Retention is strictly interior, agreeing neighbours are copied with certainty, and the flip probability is the complement of retention.",
+          "reviewer": "site-review-_VwN15nbmbxiXwchD2s7Qp-zAw8bP1lrXMCxW0pzHq4",
+          "scope": "The already established odd-ring rate relation gives a consequence of the requested identity. Section Nine separately asks for recurrence at a different edge and for infinite-line ergodicity.",
+          "source_statement": "The first item in Section Nine on page twelve asks for a proof of Equation Eleven for every odd ring. Section Seven on page eleven displays the proposed identity."
+        },
+        "dependencies": "The paper supplies the transition rule, rotation symmetry, recurrent states and first-order relation. The Lean file uses Mathlib for matrix powers, finite sums and real limits.",
+        "domains": "Natural length indices at least one, real interior retention probabilities, Boolean configurations indexed by a finite residue set, and natural time indices.",
+        "evidence": {
+          "audit_sha256": "4b63f76403beba84918b6852f9ce13b141d5a7f1a92c7c143ff6d52922fdb5e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6b5a3bf740bd6131a90717c8fcc92939c50d80da20f80084109a0380ac095b8"
+        },
+        "nonvacuity": "The smallest ring and fair tie breaking satisfy all premises. Every admissible ring offers a defect site and the lower bound on the denominator is positive.",
+        "preparer": "site-publication-42cf33b699a63035522624201769fec5160fbfb9",
+        "reviewer": "site-review-_VwN15nbmbxiXwchD2s7Qp-zAw8bP1lrXMCxW0pzHq4",
+        "source_sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b",
+        "target_digest": "50e8234e433751cda0450c4e1c0c8eef1f67f1a94971a0db0213336ecc651dda"
+      },
       "source": {
         "authors": [
           "Francisco J. Muñoz",
@@ -35,7 +59,7 @@
         "revision": "42cf33b699a63035522624201769fec5160fbfb9",
         "sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50e8234e433751cda0450c4e1c0c8eef1f67f1a94971a0db0213336ecc651dda"
     }
   }
