@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233141-AF67-OddRingSingleDefectAbsorptionProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 1$ be an integer, let $L=2m+1$, and let $p$ be real with $0<p<1$. Set $q=1-p$. Consider the binary probabilistic cellular automaton on $\\mathbb{Z}/L\\mathbb{Z}$ at $r=1$. Given the current configuration $x$, all sites update simultaneously and independently conditional on $x$. At site $i$, if $x_{i-1}=x_{i+1}$, copy their common bit. If the neighbors disagree, keep $x_i$ with probability $p$ and flip it with probability $q$.\n\nStart with a one at any single site and zeros at every other site. Let $h$ be the probability of ever reaching the absorbing all-one configuration. Prove that\n$$\nh=\\frac{q^{L-1}}{2\\sum_{k=0}^{m}q^{2(m-k)}p^{2k}-p^{2m}}.\n$$\nThe first-order reduction in the paper gives $\\mu(p,L)=2Lh$ for the metastable rate as $r=1-\\varepsilon$ with $\\varepsilon\\downarrow 0$. The identity therefore determines that rate in closed form.",
+          "title": "Single-defect absorption probability on odd rings",
+          "value": "The identity determines the probability that one flipped bit changes the eventual consensus on every odd ring. Through the first-order reduction, it gives the rate of slow switching between the two consensus configurations near the edge where agreeing neighbors are copied."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 1$ 为整数，$L=2m+1$，且 $p$ 为满足 $0<p<1$ 的实数。记 $q=1-p$。考虑环 $\\mathbb{Z}/L\\mathbb{Z}$ 上参数为 $r=1$ 的二元概率元胞自动机。给定当前构型 $x$，各格点同步更新，且在给定 $x$ 的条件下相互独立。在格点 $i$，若 $x_{i-1}=x_{i+1}$，则复制两邻点的共同状态。若两邻点状态不同，则以概率 $p$ 保持 $x_i$，以概率 $q$ 将其翻转。\n\n初始时任一格点为一，其余格点均为零。记 $h$ 为最终到达全一吸收构型的概率。证明\n$$\nh=\\frac{q^{L-1}}{2\\sum_{k=0}^{m}q^{2(m-k)}p^{2k}-p^{2m}}.\n$$\n由原文的一阶约化，当 $r=1-\\varepsilon$ 且 $\\varepsilon\\downarrow 0$ 时，亚稳态速率为 $\\mu(p,L)=2Lh$。由此等式可得该速率的闭式表达。",
+          "title": "奇数环上单缺陷的吸收概率",
+          "value": "该恒等式确定了每个奇数环上单个翻转比特使最终共识发生改变的概率。结合一阶约化，它给出在无条件复制一致邻点的边界附近，两种共识构型之间缓慢切换的速率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francisco J. Muñoz",
+          "Juan Carlos Nuño"
+        ],
+        "locator": "Page Twelve, Section Nine, first item. Page Eleven, Section Seven, subsection Two, Equation Eleven.",
+        "path": "README.md",
+        "prior_credit": "Francisco J. Muñoz and Juan Carlos Nuño proposed the odd-ring identity, established the first-order reduction and reported exact checks at the sizes listed in Section Seven and Appendix A.",
+        "revision": "42cf33b699a63035522624201769fec5160fbfb9",
+        "sha256": "ecaac31383eca30ac75793055e2157633daa12aa9c020e35c1e4fc2e4bcc376b"
+      },
+      "state": "preparing",
+      "target_digest": "50e8234e433751cda0450c4e1c0c8eef1f67f1a94971a0db0213336ecc651dda"
+    }
+  }
 }
